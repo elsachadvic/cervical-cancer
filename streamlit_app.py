@@ -88,7 +88,7 @@ def predict(image):
 # -------------------- UI --------------------
 st.title("🧬 Cervical Cancer Detection System")
 
-uploaded_file = st.file_uploader("Upload a cervical cell image", type=["jpg", "png", "jpeg"])
+uploaded_file = st.file_uploader("Upload a cervical cell image", type=["jpg", "png", "jpeg", "bmp"])
 
 if uploaded_file:
     image = Image.open(uploaded_file).convert("RGB")
