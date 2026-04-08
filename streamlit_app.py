@@ -16,8 +16,21 @@ st.set_page_config(page_title="Cervical Cancer Detection", layout="wide")
 def load_model():
     model = models.resnet50()
     model.fc = nn.Linear(model.fc.in_features, 5)
-    model.load_state_dict(torch.load("model_resnet.pth", map_location="cpu"))
+
+    import gdown
+    import os
+
+    MODEL_PATH = "model_resnet.pth"
+
+    # correct download link format
+    url = "https://drive.google.com/uc?id=1c8zu-T-wjqyzLkDmxTmaAJU1gpYSCklz"
+
+    if not os.path.exists(MODEL_PATH):
+        gdown.download(url, MODEL_PATH, quiet=False)
+
+    model.load_state_dict(torch.load(MODEL_PATH, map_location="cpu"))
     model.eval()
+
     return model
 
 model = load_model()
